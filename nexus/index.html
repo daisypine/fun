@@ -108,7 +108,7 @@ body.fs.idle,body.fs.idle *{cursor:none}
 <script>
 {
 const pad=n=>String(n).padStart(2,'0');
-const SETS={deck:Array.from({length:24},(_,i)=>`img/d${pad(i+1)}.jpg`),loop:[]};
+const SETS={deck:Array.from({length:24},(_,i)=>`img/d${pad(i+1)}.jpg?v=4k`),loop:[]};
 const TIMER_SLIDE=19, LOOP_MS=8000, SECS=60, C=2*Math.PI*46.5;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),timer=$('timer'),ring=$('ring'),tnum=$('tnum'),tlab=$('tlab'),body=document.body;

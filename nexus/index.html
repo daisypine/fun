@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 .stage img.on{opacity:1}
 .hit{position:absolute;top:0;bottom:0;border:0;background:none;padding:0;z-index:2}
 .hit.l{left:0;width:25%}.hit.r{right:0;width:75%}
-.hit:focus-visible{outline-offset:-6px}
+.hit:focus,.hit:focus-visible{outline:none}
 .black{position:absolute;inset:0;background:#000;z-index:5;display:none}
 body.blank .black{display:block}
 /* live timer, placed over the dial drawn on slide 20 (1240,300 / 560x560 on a 1920x1080 frame) */
@@ -108,7 +108,7 @@ body.fs.idle,body.fs.idle *{cursor:none}
 <script>
 {
 const pad=n=>String(n).padStart(2,'0');
-const SETS={deck:Array.from({length:24},(_,i)=>`img/d${pad(i+1)}.jpg?v=hq4`),loop:[]};
+const SETS={deck:Array.from({length:24},(_,i)=>`img/d${pad(i+1)}.jpg?v=hq5`),loop:[]};
 const TIMER_SLIDE=19, LOOP_MS=8000, SECS=60, C=2*Math.PI*46.5;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),timer=$('timer'),ring=$('ring'),tnum=$('tnum'),tlab=$('tlab'),body=document.body;

@@ -109,7 +109,7 @@ body.fs.idle,body.fs.idle *{cursor:none}
 {
 const pad=n=>String(n).padStart(2,'0');
 const LOOP_PAGE=/\/sponsors\/?$/.test(location.pathname), P=LOOP_PAGE?'../':'';
-const SETS={deck:LOOP_PAGE?[]:Array.from({length:24},(_,i)=>`${P}img/d${pad(i+1)}.jpg?v=hq7`),loop:LOOP_PAGE?Array.from({length:20},(_,i)=>`${P}img/s${pad(i+1)}.jpg?v=hq7`):[]};
+const SETS={deck:LOOP_PAGE?[]:Array.from({length:24},(_,i)=>`${P}img/d${pad(i+1)}.jpg?v=hq8`),loop:LOOP_PAGE?Array.from({length:20},(_,i)=>`${P}img/s${pad(i+1)}.jpg?v=hq8`):[]};
 const TIMER_SLIDE=19, LOOP_MS=8000, SECS=60, C=2*Math.PI*46.5;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),timer=$('timer'),ring=$('ring'),tnum=$('tnum'),tlab=$('tlab'),body=document.body;

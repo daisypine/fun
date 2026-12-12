@@ -108,7 +108,7 @@ body.fs.idle,body.fs.idle *{cursor:none}
 <script>
 {
 const pad=n=>String(n).padStart(2,'0');
-const LOOP_PAGE=/\/sponsors\/?$/.test(location.pathname), P=LOOP_PAGE?'../':'';
+const MANUAL=/\/sponsors-click\/?$/.test(location.pathname), LOOP_PAGE=MANUAL||/\/sponsors\/?$/.test(location.pathname), P=LOOP_PAGE?'../':'';
 const SETS={deck:LOOP_PAGE?[]:Array.from({length:24},(_,i)=>`${P}img/d${pad(i+1)}.jpg?v=hq8`),loop:LOOP_PAGE?Array.from({length:20},(_,i)=>`${P}img/s${pad(i+1)}.jpg?v=hq8`):[]};
 const TIMER_SLIDE=19, LOOP_MS=8000, SECS=60, C=2*Math.PI*46.5;
 const $=id=>document.getElementById(id);
@@ -131,7 +131,7 @@ function show(){
 }
 function go(d){const n=SETS[mode].length;idx=mode==='loop'?(idx+d+n)%n:Math.max(0,Math.min(n-1,idx+d));show()}
 function jump(i){idx=Math.max(0,Math.min(SETS[mode].length-1,i));show()}
-function setMode(m,start=0){mode=m;idx=start;body.classList.toggle('loop',m==='loop');$('mDeck').setAttribute('aria-pressed',m==='deck');$('mLoop').setAttribute('aria-pressed',m==='loop');clearTimeout(loopT);playing=true;$('play').textContent='Pause';show()}
+function setMode(m,start=0){mode=m;idx=start;body.classList.toggle('loop',m==='loop');$('mDeck').setAttribute('aria-pressed',m==='deck');$('mLoop').setAttribute('aria-pressed',m==='loop');clearTimeout(loopT);playing=!(MANUAL&&m==='loop');$('play').textContent=playing?'Pause':'Play';show()}
 function schedule(){clearTimeout(loopT);if(playing&&mode==='loop')loopT=setTimeout(()=>go(1),LOOP_MS)}
 function draw(){tnum.textContent=left;ring.style.strokeDashoffset=C*(1-left/SECS)}
 function resetTimer(){clearInterval(tick);tick=null;left=SECS;timer.classList.remove('done');tlab.textContent='Click to start';ring.style.transition='none';draw();ring.getBoundingClientRect();ring.style.transition=''}
@@ -180,7 +180,7 @@ let sx=null;
 stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){e.preventDefault();go(dx<0?1:-1)}sx=null});
 const h=location.hash.slice(1);
-if(LOOP_PAGE){document.title='Nexus Sponsor Spotlight';setMode('loop',/^\d+$/.test(h)?Math.min(19,Math.max(0,h-1)):0)}
+if(LOOP_PAGE){document.title=MANUAL?'Nexus Sponsors (click to advance)':'Nexus Sponsor Spotlight';setMode('loop',/^\d+$/.test(h)?Math.min(19,Math.max(0,h-1)):0)}
 else setMode('deck',/^\d+$/.test(h)?Math.min(23,Math.max(0,h-1)):0);
 }
 </script>
